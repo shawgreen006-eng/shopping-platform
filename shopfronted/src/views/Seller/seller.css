@@ -1,0 +1,24 @@
+.manage {color:#21373a;display:grid;gap:20px;min-width:0;font-size:15px}
+.manage * {box-sizing:border-box}
+.manage :is(h2,h3,p){margin:0}
+.manage h2{font-size:23px}
+.manage h3{font-size:17px}
+.manage .line {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.manage .spread {justify-content:space-between}
+.manage .sheet,.manage .metric {background:white;padding:22px;border-radius:15px;min-width:0;box-shadow:0 5px 18px #142f3508}
+.manage .sheet {display:grid;align-content:start;gap:18px}
+.manage .entry {border-top:1px solid #e8eff0;padding-top:16px;overflow-wrap:anywhere}
+.manage :is(input,select,button,.link){font:inherit;border-radius:8px;min-height:38px;padding:8px 14px;max-width:100%;color:inherit}
+.manage :is(input,select){border:1px solid #cedcde;background:white;min-width:0}
+.manage button,.manage .link {border:0;background:#eaf2f3;color:#26585c;cursor:pointer;text-decoration:none;font-weight:600}
+.manage .action{background:#008981;color:white}
+.manage .danger{background:#fff1ee;color:#ae3c27}
+.manage button:disabled{opacity:.45;cursor:not-allowed}
+.manage button:enabled:hover,.manage .link:hover{filter:brightness(.94)}
+.manage small,.manage .sub{font-size:14px;color:#627880}
+.manage .ok,.manage a{color:#00776f}
+.manage .err {color:#b53626}
+.manage .badge {display:inline-block;border-radius:6px;padding:5px 9px;font-size:13px;background:#e9f0f3;color:#486069}
+.manage .PAID{background:#fff0d7;color:#a7570c}
+.manage :is(.SHIPPED,.ARRIVED,.COMPLETED){background:#def7ec;color:#167054}
+@media(max-width:650px){.manage .sheet,.manage .metric{padding:15px}.manage{gap:12px}.manage .line{gap:8px}}

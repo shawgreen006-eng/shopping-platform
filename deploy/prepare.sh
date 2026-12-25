@@ -29,7 +29,7 @@ release_archive="$project_dir/shop-release.tar.gz"
         deploy/compose.yaml deploy/.env.example deploy/create-env.sh deploy/README.md \
         deploy/api/Dockerfile deploy/api/shopbackend.jar \
         deploy/web/Dockerfile deploy/web/nginx.conf deploy/web/dist \
-        deploy/database/01-init.sql
+        deploy/database/01-init.sql deploy/database/02-life.sql
 )
 
 echo "部署包已准备好：$release_archive"

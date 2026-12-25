@@ -10,7 +10,7 @@
 bash deploy/prepare.sh
 ```
 
-脚本会生成 `shop-release.tar.gz`，其中包含后端程序、前端页面、6 张商品图片和部署配置。它不会包含数据库密码。后续更新代码时再运行一次脚本，然后重新传输这个压缩包。
+脚本会生成 `shop-release.tar.gz`，其中包含后端程序、前端页面、商品图片、两份数据库初始化脚本和部署配置。后续更新代码时再运行一次脚本，然后重新传输这个压缩包。
 
 ## 服务器准备
 
@@ -28,12 +28,18 @@ docker compose up -d --build
 docker compose ps
 ```
 
-首次启动时，MySQL 会创建 `shop` 数据库并载入 6 件示例商品。初始化 SQL 只在空数据库卷首次创建时执行。网站地址是 `http://服务器公网IP/`，商品接口是 `http://服务器公网IP/api/products`。登录、购物车、下单等作业功能目前还没有实现；上线这个版本只是让商品目录先公开可访问。
+首次启动时，MySQL 会在空数据卷依次执行 `01-init.sql` 和 `02-life.sql`，导入 6 款数码商品和 61 款生活商品。后端的 `data.sql` 会再补入 4 款数码商品。网站地址是 `http://服务器公网IP/`，商品接口是 `http://服务器公网IP/api/products`。当前 HTTP 配置会阻止公网账号及订单接口。应先配置域名和 HTTPS，随后再调整 `web/nginx.conf`，开放这两个接口。
+
+已有数据库卷不会自动重跑初始化脚本。先备份数据库，更新部署包并启动容器后，在服务器的 `deploy` 目录运行以下命令补入生活商品。该脚本按图片路径或同分类同名跳过已存在的商品。
+
+```bash
+docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql --default-character-set=utf8mb4 -u "$MYSQL_USER" "$MYSQL_DATABASE"' < database/02-life.sql
+```
 
 ## 核对与更新
 
-从校园网打开网站，确认 6 件商品和图片都出现，再搜索“键盘”。服务器上可用 `docker compose logs --tail=100 api` 查看后端日志。更新时重新运行本机 `prepare.sh`、上传并解压新的压缩包，再在服务器执行 `docker compose up -d --build`。不要删除 `mysql_data` 数据卷，它保存数据库内容。更新时也不要再次运行 `create-env.sh`，应保留服务器现有的 `.env`。
+从校园网打开网站，确认首次部署共有 71 款商品，分别搜索“键盘”和“篮球”，查看详情页图片。服务器上可用 `docker compose logs --tail=100 api` 查看后端日志。更新时重新运行本机 `prepare.sh`、上传并解压新的压缩包，再在服务器执行 `docker compose up -d --build`。不要删除 `mysql_data` 数据卷，它保存数据库内容。更新时也不要再次运行 `create-env.sh`，应保留服务器现有的 `.env`。
 
-目前只公开商品目录。以后加入注册、登录或真实支付前，应先配置域名与 HTTPS，不要让用户通过明文 HTTP 提交账号或支付信息。
+目前 HTTP 部署只公开商品目录和浏览器本地购物车。账号注册、登录、订单与模拟支付仅供本机测试；在公网开放前，必须配置域名与 HTTPS，不要让用户通过明文 HTTP 提交账号或订单信息。模拟支付只改变本站订单状态和库存，不涉及真实付款。
 
 如需公开提交代码，另将前后端源码上传到 GitHub 或 Gitee，并在仓库 README 中填写自己的学号、姓名和源码说明；不要上传 `.env`、本机 MySQL 密码或 IntelliJ 的 `.idea` 文件。

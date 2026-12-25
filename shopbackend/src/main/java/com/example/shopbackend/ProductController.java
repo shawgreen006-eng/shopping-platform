@@ -16,10 +16,21 @@ public class ProductController {
     }
 
     @GetMapping("/api/products")
-    public List<Product> products(@RequestParam(defaultValue = "") String keyword) {
+    public List<Product> products(
+            @RequestParam(name = "keyword", defaultValue = "") String keyword,
+            @RequestParam(name = "category", defaultValue = "") String category,
+            @RequestParam(name = "sort", defaultValue = "") String sort) {
+        String orderBy = switch (sort) {
+            case "price_asc" -> "price ASC, id ASC";
+            case "price_desc" -> "price DESC, id ASC";
+            default -> "id ASC";
+        };
+
         return jdbcTemplate.query(
                 "SELECT id, name, price, stock, category, description, image_url "
-                        + "FROM products WHERE name LIKE ? ORDER BY id",
+                        + "FROM products "
+                        + "WHERE name LIKE ? AND (? = '' OR category = ?) "
+                        + "ORDER BY " + orderBy,
                 (rs, rowNum) -> new Product(
                         rs.getLong("id"),
                         rs.getString("name"),
@@ -28,7 +39,7 @@ public class ProductController {
                         rs.getString("category"),
                         rs.getString("description"),
                         rs.getString("image_url")),
-                "%" + keyword.trim() + "%");
+                "%" + keyword.trim() + "%", category, category);
     }
 
     public record Product(long id, String name, BigDecimal price, int stock,
