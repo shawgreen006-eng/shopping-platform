@@ -28,7 +28,7 @@ release_archive="$project_dir/shop-release.tar.gz"
     COPYFILE_DISABLE=1 tar -czf "$release_archive" \
         deploy/compose.yaml deploy/.env.example deploy/create-env.sh deploy/README.md \
         deploy/api/Dockerfile deploy/api/shopbackend.jar \
-        deploy/web/Dockerfile deploy/web/nginx.conf deploy/web/dist \
+        deploy/web/Dockerfile deploy/web/nginx.conf deploy/web/https.template deploy/start.sh deploy/web/dist \
         deploy/database/01-init.sql deploy/database/02-life.sql
 )
 

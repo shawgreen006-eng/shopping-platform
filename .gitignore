@@ -21,3 +21,6 @@ deploy/web/dist/
 # 作业要求截图和误生成的根目录锁文件
 微信图片_*.jpg
 /package-lock.json
+
+# 服务器证书和 ACME 文件
+/deploy/runtime/

@@ -87,17 +87,39 @@ async function submitAccount() {
   closed.value = false
   pending.value = true
   message.value = ''
+
   try {
     if (mode.value === 'register') {
-      await registerAccount(email.value, displayName.value, password.value)
+      await registerAccount(
+        email.value,
+        displayName.value,
+        password.value
+      )
     } else {
       await loginAccount(email.value, password.value)
     }
+
     password.value = ''
+
+    // 销售人员登录后直接进入管理后台
+    if (currentUser.value?.role === 'SELLER') {
+      await router.replace('/seller')
+      return
+    }
+
+    // 普通顾客保持原来的跳转逻辑
     const redirect = route.query.redirect
+
     if (!showingOrders.value && !showingMail.value) {
-      const isPayment = typeof redirect === 'string' && /^\/payment\/\d+$/.test(redirect)
-      await router.replace(redirect === '/cart' || isPayment ? redirect : '/account')
+      const isPayment =
+        typeof redirect === 'string' &&
+        /^\/payment\/\d+$/.test(redirect)
+
+      await router.replace(
+        redirect === '/cart' || isPayment
+          ? redirect
+          : '/account'
+      )
     }
   } catch (error) {
     message.value = error.message

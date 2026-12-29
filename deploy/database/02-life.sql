@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 -- 在 DBeaver 连接本机 shop 后，选中整个文件执行一次即可。下方是单条插入语句。
 -- 价格（元）与库存（件）为演示值。同分类同名或图片路径已使用时跳过，不覆盖已有数据。
 INSERT INTO shop.products (name, price, stock, category, description, image_url)
